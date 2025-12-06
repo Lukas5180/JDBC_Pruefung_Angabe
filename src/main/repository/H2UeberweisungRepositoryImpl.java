@@ -95,6 +95,11 @@ public class H2UeberweisungRepositoryImpl implements UeberweisungRepository {
         return Optional.empty();
     }
 
+    @Override
+    public List<Ueberweisung> getAllByAbsender(String absender) {
+        return List.of();
+    }
+
     // TODO: Implementierung der Methode
 
 }
