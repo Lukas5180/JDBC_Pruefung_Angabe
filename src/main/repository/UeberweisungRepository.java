@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Spezifische Repository-Schnittstelle für die Entität {@link main.domain.Ueberweisung}.
  */
-public interface UeberweisungRepository extends Repository <xy> {
+public interface UeberweisungRepository extends Repository <Ueberweisung, Long> {
     /**
      * Liefert alle Überweisungen mit dem angegebenen Absender.
      *
