@@ -1,5 +1,6 @@
 package main.repository;
 
+import main.domain.FalscherWertException;
 import main.domain.Ueberweisung;
 
 import java.sql.*;
@@ -59,10 +60,15 @@ public class H2UeberweisungRepositoryImpl implements UeberweisungRepository {
      */
     @Override
     public boolean delete(Long id) {
-
-        // TODO: Implementierung der Methode
-
-        return false;
+        String sql = "DELETE FROM `courses` WHERE `id`=?";
+        try {
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            preparedStatement.setLong(1, id);
+            preparedStatement.executeUpdate();
+        } catch(SQLException sqlException) {
+            throw new FalscherWertException(sqlException.getMessage());
+        }
+        return true;
     }
 
     /**
