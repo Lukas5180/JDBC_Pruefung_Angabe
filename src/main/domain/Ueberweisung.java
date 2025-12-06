@@ -7,7 +7,7 @@ import java.sql.Date;
  * Repräsentiert eine Überweisung mit Betrag, Absender, Empfänger und Datum.
  * Die Klasse erweitert {@link Entitaet} und verwendet die dort verwaltete ID.
  */
-public class Ueberweisung {
+public class Ueberweisung extends Entitaet {
     private BigDecimal betrag;
     private String absender;
     private String empfaenger;
