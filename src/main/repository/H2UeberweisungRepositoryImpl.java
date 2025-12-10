@@ -110,8 +110,8 @@ public class H2UeberweisungRepositoryImpl implements UeberweisungRepository {
 
         String sql = "SELECT * FROM ueberweisung WHERE id = " + id;
 
-        try (Statement statement = con.createStatement()) {
-            try (ResultSet resultSet = statement.executeQuery(sql)) {
+        try (PreparedStatement preparedStatement = con.prepareStatement(sql)) {
+            try (ResultSet resultSet = preparedStatement.executeQuery(sql)) {
                 if (resultSet.next()) {
                     return Optional.of(new Ueberweisung(
                             resultSet.getLong("id"),
