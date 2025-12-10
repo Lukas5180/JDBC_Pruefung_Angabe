@@ -47,9 +47,10 @@ public class Main {
     }
 
     private static void testGetByAbsender(UeberweisungRepository repo) {
-        List<Ueberweisung> list = repo.getAllByAbsender("Bob");
-        System.out.println("testGetByAbsender(Bob): size=" + list.size());
-        assertTrue(list.size() >= 1, "Erwartet mindestens eine Überweisung von 'Bob'");
+        Optional<Ueberweisung> maybe = repo.getByAbsender("Bob");
+        assertTrue(maybe.isPresent(), "Erwartet Eintrag mit Absender=Bob");
+        Ueberweisung u = maybe.get();
+        System.out.println("testGetByAbsender: gefunden = " + u);
         System.out.println("testGetByAbsender: PASS");
     }
 

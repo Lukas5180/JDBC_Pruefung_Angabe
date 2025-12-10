@@ -60,15 +60,41 @@ public class H2UeberweisungRepositoryImpl implements UeberweisungRepository {
      */
     @Override
     public boolean delete(Long id) {
-        String sql = "DELETE FROM `courses` WHERE `id`=?";
+        String sql = "DELETE FROM `ueberweisung` WHERE `id`=?";
         try {
             PreparedStatement preparedStatement = con.prepareStatement(sql);
             preparedStatement.setLong(1, id);
-            preparedStatement.executeUpdate();
+            int affectedRows = preparedStatement.executeUpdate();
+            if (affectedRows>0) {
+                return true;
+            }
         } catch(SQLException sqlException) {
             throw new FalscherWertException(sqlException.getMessage());
         }
-        return true;
+        return false;
+    }
+
+    public Optional<Ueberweisung> getByAbsender (String absender) {
+
+        String sql = "SELECT * FROM `ueberweisung` WHERE `absender` = ?";
+
+        try {
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            preparedStatement.setString(1, absender);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            if (resultSet.next())
+            {
+                return Optional.of(new Ueberweisung(
+                        resultSet.getLong("id"),
+                        resultSet.getBigDecimal("betrag"),
+                        resultSet.getString("absender"),
+                        resultSet.getString("empfaenger"),
+                        resultSet.getDate(("datum"))));
+            }
+        } catch (Exception exception) {
+            throw new FalscherWertException(exception);
+        }
+        return Optional.empty();
     }
 
     /**

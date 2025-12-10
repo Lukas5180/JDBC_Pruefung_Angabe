@@ -35,4 +35,6 @@ public interface Repository<T, I> {
      */
     Optional<T> getById(I id);
 
+    Optional<T> getByAbsender(String absender);
+
 }
