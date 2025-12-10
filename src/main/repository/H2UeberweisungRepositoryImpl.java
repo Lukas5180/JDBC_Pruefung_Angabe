@@ -97,6 +97,58 @@ public class H2UeberweisungRepositoryImpl implements UeberweisungRepository {
         return Optional.empty();
     }
 
+    @Override
+    public Optional<Ueberweisung> insert(Ueberweisung entity) {
+        try {
+            String sql = "INSERT INTO `ueberweisung` (`betrag`, `absender`, `empfaenger`, `datum`) VALUES (?,?,?,?)";
+            PreparedStatement preparedStatement = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            preparedStatement.setBigDecimal(1, entity.getBetrag());
+            preparedStatement.setString(2, entity.getAbsender());
+            preparedStatement.setString(3, entity.getEmpfaenger());
+            preparedStatement.setDate(4, entity.getDatum());
+
+            int affectedRows = preparedStatement.executeUpdate();
+
+            if(affectedRows == 0) {
+                return Optional.empty();
+            }
+
+            ResultSet generatedKeys = preparedStatement.getGeneratedKeys();
+            if(generatedKeys.next()) {
+                return this.getById(generatedKeys.getLong(1));
+            } else {
+                return Optional.empty();
+            }
+        } catch (SQLException sqlException) {
+            throw new FalscherWertException(sqlException);
+        }
+    }
+
+    @Override
+    public List<Ueberweisung> getAll() {
+        String sql = "SELECT * FROM `ueberweisung`";
+        try {
+            PreparedStatement preparedStatement = con.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            ArrayList<Ueberweisung> ueberweisungArrayList = new ArrayList<>();
+
+            while(resultSet.next()) {
+                ueberweisungArrayList.add(new Ueberweisung(
+
+                        resultSet.getLong("id"),
+                        resultSet.getBigDecimal("betrag"),
+                        resultSet.getString("absender"),
+                        resultSet.getString("empfaenger"),
+                        resultSet.getDate("Datum")
+                        )
+                );
+            }
+            return ueberweisungArrayList;
+        } catch (SQLException e) {
+            throw new FalscherWertException("Database error occurred!");
+        }
+    }
+
     /**
      * Liefert die Überweisung mit der gegebenen ID.
      *
@@ -131,6 +183,8 @@ public class H2UeberweisungRepositoryImpl implements UeberweisungRepository {
     public List<Ueberweisung> getAllByAbsender(String absender) {
         return List.of();
     }
+
+
 
     // TODO: Implementierung der Methode
 

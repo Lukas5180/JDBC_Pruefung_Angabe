@@ -58,6 +58,12 @@ public class Main {
 
         // TODO: Teste die Methode update sinnvoll
 
+        Optional<Ueberweisung> maybe = repo.update();
+        assertTrue(maybe.isPresent(), "Diesen Datensatz gibt es nicht");
+        Ueberweisung u = maybe.get();
+        System.out.println("testUpdate: geupdated = " + u);
+        System.out.println("testUpdate: PASS");
+
     }
 
     private static void testDelete(H2UeberweisungRepositoryImpl repo) {

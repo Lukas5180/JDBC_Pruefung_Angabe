@@ -37,4 +37,8 @@ public interface Repository<T, I> {
 
     Optional<T> getByAbsender(String absender);
 
+    Optional<T> insert(T entity);
+
+    List<T> getAll();
+
 }
