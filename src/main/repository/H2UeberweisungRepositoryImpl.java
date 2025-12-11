@@ -160,10 +160,11 @@ public class H2UeberweisungRepositoryImpl implements UeberweisungRepository {
 
         // TODO: verwende PreparedStatement zur Vermeidung von SQL-Injection und Verbesserung der Performance
 
-        String sql = "SELECT * FROM ueberweisung WHERE id = " + id;
+        String sql = "SELECT * FROM ueberweisung WHERE id = ?" ;
 
         try (PreparedStatement preparedStatement = con.prepareStatement(sql)) {
-            try (ResultSet resultSet = preparedStatement.executeQuery(sql)) {
+            preparedStatement.setLong(1, id);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 if (resultSet.next()) {
                     return Optional.of(new Ueberweisung(
                             resultSet.getLong("id"),
@@ -183,8 +184,6 @@ public class H2UeberweisungRepositoryImpl implements UeberweisungRepository {
     public List<Ueberweisung> getAllByAbsender(String absender) {
         return List.of();
     }
-
-
 
     // TODO: Implementierung der Methode
 

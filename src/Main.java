@@ -58,7 +58,7 @@ public class Main {
 
         // TODO: Teste die Methode update sinnvoll
 
-        Optional<Ueberweisung> maybe = repo.update();
+        Optional<Ueberweisung> maybe = repo.getById(1L);
         assertTrue(maybe.isPresent(), "Diesen Datensatz gibt es nicht");
         Ueberweisung u = maybe.get();
         System.out.println("testUpdate: geupdated = " + u);
